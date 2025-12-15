@@ -12,6 +12,7 @@ class Main {
         System.out.println("Wybierz dzialanie programu:");
         System.out.println("- Dodawanie studentow, wpisz 1:");
         System.out.println("- Wyswietlanie bazy, wpisz 2:");
+        System.out.println("- Usuwanie studenta, wpisz 3");
         System.out.println("- Zakonczenie programu, wpisz 0:");
         inp = scan.nextInt();
         scan.nextLine();
@@ -45,6 +46,7 @@ class Main {
           var students = s.getStudents();
           for (Student current : students) {
           System.out.println(current.ToString());
+          }
         break;
 
         case 3:
@@ -61,7 +63,16 @@ class Main {
           } while (inp != 9)
         break;
       }
-    }} while (inp != 0);
+            case 3:
+              System.out.println("Podaj imie studenta do usuniecia: ");
+              String delName = scan.nextLine();
+              System.out.println("Podaj nazwisko studenta do usuniecia: ");
+              String delSurname = scan.nextLine();
+
+              s.deleteStudent(delName, delSurname);
+              System.out.println("Usunieto studenta.");
+              break;
+    } while (inp != 0);
       System.out.println("Zakonczono program.");
       scan.close();
     } catch (IOException e) {

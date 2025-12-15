@@ -29,7 +29,7 @@ public class Student {
   }
 
   public String ToString() {
-    return Name + " " + Surname + ", " + Integer.toString(Age) + "\nur: " + BirthDate;
+      return Name + " " + Surname + " " + Integer.toString(Age) + " " + BirthDate;
   }
 
   public static Student Parse(String str) {

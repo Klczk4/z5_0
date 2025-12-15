@@ -27,15 +27,31 @@ public class Service {
   public Collection<Student> getStudents() throws IOException {
     var ret = new ArrayList<Student>();
     var f = new FileReader("db.txt");
-    var reader = new BufferedReader(f);
+    var b = new BufferedReader(f);
     String line = "";
     while (true) {
-      line = reader.readLine();
+      line = b.readLine();
       if(line == null)
         break;
       ret.add(Student.Parse(line));
     }
     reader.close();
     return ret;
+  }
+
+    public void deleteStudent(String name, String surname) throws IOException {
+      var students = this.getStudents();
+
+      var f = new FileWriter("db.txt"); 
+      var b = new BufferedWriter(f);
+      for(Student current : students) {
+        if(current.GetName().equals(name) && current.GetSurname().equals(surname)) {
+          continue;
+        }
+        b.append(current.ToString());
+        b.newLine();
+      }
+      b.close();
+    }
   }
 }
