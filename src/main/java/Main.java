@@ -47,14 +47,19 @@ class Main {
           System.out.println(current.ToString());
         break;
 
-        // case 3:
-        //   do {
-        //   System.out.println("Podaj imie studenta, ktorego chcesz znalezc: ");
-            
-        //   System.out.println("Czy chcesz kontynuowac wyszukiwanie?");
-        //   System.out.println("- Wpisz 9, aby zakonczyc wyszukiwanie.");
-        //   } while (inp != 9)
-        // break;
+        case 3:
+          do {
+            scan.nextLine();
+            System.out.println("Podaj imię: ");
+            var name = scan.nextLine();
+            var szuk = (new Service()).findStudentByName(name);
+            if(wanted == null)
+                System.out.println("Nie znaleziono studenta.");
+            else {
+                System.out.println("Znaleziono studenta: ");
+                System.out.println(szuk.ToString());
+          } while (inp != 9)
+        break;
       }
     }} while (inp != 0);
       System.out.println("Zakonczono program.");
