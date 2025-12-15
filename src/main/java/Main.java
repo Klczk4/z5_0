@@ -35,7 +35,7 @@ class Main {
             System.out.println("Czy chcesz kontynuowac dodawanie?");
             System.out.println("- Wpisz 9, aby zakonczyc dodawanie.");
             inp = scan.nextInt();
-            scan.nextLine();
+            scan.nextLine(); 
           } while (inp != 9);
         break;
 
