@@ -22,6 +22,7 @@ public class Student {
 
   public int GetAge() {
     return Age;
+    Age = age;
   }
 
   public String GetBirthDate() {

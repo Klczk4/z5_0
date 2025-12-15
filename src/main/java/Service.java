@@ -41,7 +41,6 @@ public class Service {
 
     public void deleteStudent(String name, String surname) throws IOException {
       var students = this.getStudents();
-
       var f = new FileWriter("db.txt"); 
       var b = new BufferedWriter(f);
       for(Student current : students) {
@@ -53,5 +52,21 @@ public class Service {
       }
       b.close();
     }
-  }
+  
+    public boolean updateStudentAge(String name, String surname, int newAge) throws IOException {
+      var students = this.getStudents();
+      boolean found = false;
+      var f = new FileWriter("db.txt");
+      var b = new BufferedWriter(f);
+      for(Student current : students) {
+        if(current.GetName().equals(name) && current.GetSurname().equals(surname)) {
+          current.SetAge(newAge);
+          found = true;
+        }
+        b.append(current.ToString());
+        b.newLine();
+      }
+      b.close();
+      return found;
+    }
 }
